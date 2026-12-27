@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Div Remover",
+  "version": "1.3.0",
+  "description": "Removes unwanted elements you choose and stops video clicks from redirecting you.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "tabs", "webNavigation", "sidePanel"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Div Remover",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["video-guard.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["video-guard-settings.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
